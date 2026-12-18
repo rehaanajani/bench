@@ -105,6 +105,15 @@ class TestUtils(unittest.TestCase):
 			(app.use_ssh, app.org, app.repo, app.app_name), (True, "frappe", "frappe", "frappe")
 		)
 
+	def test_repo_name_with_dots(self):
+		for url in (
+			"https://github.com/user/test.example.com.git",
+			"https://github.com/user/test.example.com",
+			"git@github.com:user/test.example.com.git",
+		):
+			app = App(url)
+			self.assertEqual((app.repo, app.app_name), ("test.example.com", "test.example.com"))
+
 	def test_resolve_deps_overwrite_skips_prompt(self):
 		from unittest.mock import MagicMock, patch
 

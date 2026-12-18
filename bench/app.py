@@ -149,7 +149,7 @@ class AppMeta:
 			self.remote_server, self.org, _repo = name.replace(protocal, "").rsplit("/", 2)
 
 		self.tag = self.branch
-		self.repo = _repo.split(".")[0]
+		self.repo = _repo.removesuffix(".git")
 
 	@property
 	def url(self):
